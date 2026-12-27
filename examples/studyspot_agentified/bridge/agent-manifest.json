@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "northstar_campus"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="StudySpot helps students explore Northstar Campus study spaces and make a same-day demo reservation with an AI assistant.">
+    <title>StudySpot | Northstar Campus</title>
+    <link rel="agent-manifest" href="./agent-manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="StudySpot home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>StudySpot <small>Northstar Campus</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#spaces">Study spaces</a>
+        <a href="#how-it-works">How it works</a>
+        <a class="nav-cta" href="#assistant">Ask the guide</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> YOUR CAMPUS, A LITTLE MORE FOCUSED</p>
+          <h1 id="hero-title">Find your focus.<br><span>Make room for it.</span></h1>
+          <p class="hero-intro">Explore quiet corners, team rooms, and creative labs. Pick a study block that fits the way you work.</p>
+          <p class="demo-banner" id="demo-note"></p>
+          <a class="button-link" href="#spaces">Explore spaces <span aria-hidden="true">↓</span></a>
+        </div>
+        <aside class="hero-card" aria-label="Today's study plan">
+          <div class="hero-card-top">
+            <span class="mini-label">YOUR CAMPUS STUDY PLAN</span>
+            <span class="today-pill" id="today-label">Today</span>
+          </div>
+          <div class="focus-graphic" aria-hidden="true">
+            <div class="focus-orbit orbit-one"></div>
+            <div class="focus-orbit orbit-two"></div>
+            <div class="focus-center"><span>FOCUS</span><strong>ON</strong></div>
+            <span class="orbit-star star-one">+</span>
+            <span class="orbit-star star-two">+</span>
+          </div>
+          <p class="hero-card-caption">A good session starts with a space that feels right.</p>
+          <div class="hero-card-footer"><span>3 spaces</span><span>·</span><span>3 time blocks</span><span>·</span><span>Zero pressure</span></div>
+        </aside>
+      </section>
+
+      <section id="spaces" class="spaces-section" aria-labelledby="spaces-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PICK YOUR STUDY MODE</p>
+            <h2 id="spaces-heading">Spaces for every kind of focus</h2>
+          </div>
+          <p id="availability-summary" class="availability-summary" aria-live="polite">Today’s demo schedule · 9 sample time blocks</p>
+        </div>
+        <div id="spaces-list" class="space-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="selection-section" aria-labelledby="selection-heading">
+        <div class="selection-copy">
+          <p class="eyebrow">STEP 02 · REVIEW</p>
+          <h2 id="selection-heading">A clear plan before you confirm.</h2>
+          <p>Choose an available block, review the exact space and time, then decide whether to save this demo reservation.</p>
+          <p class="fine-print" id="reservation-note"></p>
+        </div>
+        <div class="selection-card">
+          <div class="selection-card-header">
+            <div class="selection-icon" aria-hidden="true">02</div>
+            <div class="selection-card-title">
+              <p class="card-overline">YOUR SELECTION</p>
+              <h3>Review your study session</h3>
+            </div>
+            <span class="demo-tag">DEMO ONLY</span>
+          </div>
+          <p id="selection-summary" class="selection-summary">Choose an available time block to get started.</p>
+          <p id="selection-status" class="status-line" role="status" aria-live="polite"></p>
+          <div class="selection-card-actions">
+            <span>Nothing is saved until you confirm.</span>
+            <button id="reserve-button" class="reserve-button" type="button" disabled>Review demo reservation</button>
+          </div>
+          <p id="booking-status" class="status-line booking-status" role="status" aria-live="polite"></p>
+          <div id="reservation-receipt" class="receipt" role="status" aria-live="polite" tabindex="-1" hidden>
+            <span class="receipt-check" aria-hidden="true">✓</span>
+            <div>
+              <strong>Demo reservation saved</strong>
+              <p id="receipt-summary"></p>
+              <p class="receipt-code">Demo reference <span id="receipt-code"></span></p>
+              <p class="receipt-scope">Saved in this browser tab only. No real room was booked.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="how-it-works" class="how-section" aria-labelledby="how-heading">
+        <div class="how-heading">
+          <p class="eyebrow">SIMPLE BY DESIGN</p>
+          <h2 id="how-heading">Your time. Your choice.</h2>
+        </div>
+        <div class="how-steps">
+          <article><span>01</span><h3>Find a vibe</h3><p>Compare quiet, collaborative, and hands-on spaces.</p></article>
+          <article><span>02</span><h3>Pick a block</h3><p>Select an available two-hour session for today.</p></article>
+          <article><span>03</span><h3>Confirm first</h3><p>Review the exact room and time before the demo saves it.</p></article>
+        </div>
+      </section>
+
+      <section id="assistant" class="assistant assistant-section" aria-labelledby="assistant-heading">
+        <div class="assistant-intro">
+          <p class="eyebrow">MEET YOUR STUDY GUIDE</p>
+          <h2 id="assistant-heading">Less searching.<br>More deep work.</h2>
+          <p>Ask what is open, compare spaces, select a time, or ask the guide to reserve a demo session. It uses the schedule published by this page.</p>
+          <div class="prompt-examples" aria-label="Example requests">
+            <p>Try asking:</p>
+            <ul>
+              <li>“Which quiet spaces are available today?”</li>
+              <li>“Select the team room for the afternoon.”</li>
+              <li>“Reserve the maker lab for the morning.”</li>
+            </ul>
+          </div>
+        </div>
+        <div class="assistant-panel">
+          <p class="assistant-note">Your messages and the page data the assistant reads go to the AI provider you choose. Reservations are simulated in this browser only.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this stays here, you can still browse and select spaces directly.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-panels">
+              <div data-ns-slot="chat"></div>
+              <div class="assistant-sidebar">
+                <div data-ns-slot="agents"></div>
+                <details class="assistant-settings">
+                  <summary>AI model settings</summary>
+                  <div data-ns-slot="settings"></div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">S</span><span>StudySpot <small>Northstar Campus</small></span></a>
+      <p>Campus study-space demo. No real rooms are reserved and no student accounts are used.</p>
+    </footer>
+  </body>
+</html>

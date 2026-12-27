@@ -1,0 +1,80 @@
+{
+  "brand": "StudySpot | Northstar Campus",
+  "networks": [
+    {
+      "name": "northstar_campus",
+      "front_man": "studyspot_guide",
+      "hocon": "./northstar_campus.network.json",
+      "description": "Explore study spaces, choose an available session today, or make a demo reservation.",
+      "tags": [
+        "agentic-website",
+        "education",
+        "campus"
+      ],
+      "sample_queries": [
+        "Which study spaces are available today, and which are best for quiet focus?",
+        "Select the Team Room for the afternoon.",
+        "Reserve the Maker Lab for the morning.",
+        "Is the Quiet Nook available for the evening?",
+        "Can you book me a real campus room for next month and guarantee the reservation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network uses only page-local actions; it has no partner sites."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "northstar_campus",
+    "front_man": "studyspot_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#185c54"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "northstar_campus",
+        "front_man": "studyspot_guide",
+        "aliases": [
+          "northstar_campus",
+          "studyspot_guide"
+        ],
+        "url": "northstar_campus"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "update_selection",
+      "confirm_booking"
+    ]
+  }
+}
